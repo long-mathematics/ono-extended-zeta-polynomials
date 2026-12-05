@@ -1,6 +1,8 @@
-# Ono’s extended zeta polynomials
+# The Riemann hypothesis analogue for Ono’s extended zeta polynomials
 
-**Theorem.** For every integer $m\ge0$ and every real $\alpha\ge2$, each zero of Katsuhiko Ono’s extended zeta polynomial $P_\alpha^{(m)}$ has modulus $1/\sqrt\alpha$. In the normalized family $R_{m,a}$, every zero lies on the unit circle for every real $|a|\le3/\sqrt2$. This includes $a=0$, the limiting normalized parameter.
+We prove the Riemann hypothesis analogue that Katsuhiko Ono conjectured for extended zeta polynomials in coding theory.
+
+**Theorem.** For every integer $m\ge0$ and every real $\alpha\ge2$, each zero of $P_\alpha^{(m)}(T)$ has modulus $1/\sqrt\alpha$. Writing $T=\alpha^{-s}$, this places every zero on the critical line $\operatorname{Re}(s)=1/2$. In the normalized family $R_{m,a}$, every zero lies on the unit circle for every real $|a|\le3/\sqrt2$. This includes $a=0$, the limiting normalized parameter.
 
 [Read the proof (PDF)](paper/ono.pdf) · [LaTeX source](paper/ono.tex) · [Independent derivations and audit findings](AUDIT.md) · [Exact verifier](verification/verify.py)
 
