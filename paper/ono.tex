@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={The zeros of Ono's extended zeta polynomials},pdfauthor={Long Mathematics}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{Ono's extended zeta polynomials}\rhead{Long Mathematics}
+\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\title{The zeros of Ono's extended zeta polynomials}
+\author{Long Mathematics}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonnegative integer $m$ and every real $\alpha\ge2$, the zeros of Katsuhiko Ono's polynomial $P_\alpha^{(m)}$ have modulus $1/\sqrt\alpha$. An evolution equation for a reciprocal polynomial in the coordinate $z+1/z$ propagates the result from the Type I endpoint through the remaining interval. We give the endpoint argument in every degree. The negative parameters admitted by the inequality in the introduction to Ono's paper fail already for $m=1$.
+\end{abstract}
+
+\section{The statement and its normalization}
+For $0\le k\le 2m$, set
+\[
+ w_k=\frac{(3m-k)!(m+k)!}{(3m)!\,m!},
+ \qquad R_{m,a}(z)=\sum_{k=0}^{2m}w_k [v^k](1+av+v^2)^m z^k .
+\]
+Here $[v^k]$ extracts a coefficient. Ono's original $P_\alpha^{(m)}(T)$ has the same weights applied to $(1+3v+\alpha v^2)^m$. This follows by expanding the latter trinomial in the definition on page 35 of \cite{ono}. In particular,
+\begin{equation}
+ P_\alpha^{(m)}(T)=R_{m,3/\sqrt\alpha}(\sqrt\alpha\,T)\qquad(\alpha>0).
+ \label{eq:scale}
+\end{equation}
+\begin{theorem}\label{thm:ono}
+For every integer $m\ge0$ and every real $|a|\le3/\sqrt2$, all zeros of $R_{m,a}$ lie on the unit circle. Consequently every zero of $P_\alpha^{(m)}$ has modulus $1/\sqrt\alpha$ for each real $\alpha\ge2$.
+\end{theorem}
+Ono states the normalized conjecture in Section 3.1 of \cite{ono} for $0<|a|\le 3/\sqrt2$. The theorem includes $a=0$ by polynomial extension. Conjecture 1.1 on page 35 prints $2\le|\alpha|$ together with the radius $1/\sqrt\alpha$. A radius must be nonnegative real. Even assigning the radius $1/\sqrt{|\alpha|}$ fails for every $\alpha<0$ at $m=1$. Indeed $P_\alpha^{(1)}(T)=1+2T+\alpha T^2$ has two real roots of opposite signs whose sum is $-2/\alpha\ne0$. They have different moduli.
+
+The case $m=0$ is constant. For $m\ge1$, symmetry of the weights and coefficients yields a unique monic $Q_{m,a}$ of degree $m$ with
+\begin{equation}
+ R_{m,a}(z)=z^m Q_{m,a}(z+z^{-1}).\label{eq:trace}
+\end{equation}
+Indeed $z^j+z^{-j}$ is a monic polynomial of degree $j$ in $x=z+z^{-1}$ for $j\ge1$. Each root $x$ of $Q$ gives the factor $z^2-xz+1$ of $R$. Its two roots belong to the unit circle exactly when $x\in[-2,2]$, including the repeated roots at $x=\pm2$.
+
+\newpage
+\section{The differential equation in the parameter}
+Write $M=m(2m+1)$, $K=(2m+1)(a^2-4)$, and let subscripts on $Q$ denote derivatives. The equation we use is
+\begin{align}
+ KQ_a={}&(x-a)(x^2-4)Q_{xx}\nonumber\\
+ &+\bigl((m+2)x^2-ax-4(m+1)\bigr)Q_x+M(a-x)Q .\label{eq:pde}
+\end{align}
+To derive it, put $F=(1+az+z^2)^m$, $c_k=[z^k]F$ and $r_k=w_kc_k$. Direct differentiation gives
+\[
+ (a^2-4)F_a=z(a+2z)F_z-4mzF.
+\]
+At coefficient $k$, the right side is $ak c_k-2(2m-k+1)c_{k-1}$. Applying the weights and clearing the denominator of $w_k/w_{k-1}$ gives
+\begin{align*}
+ (3m-k+1)(a^2-4)r'_k={}&ak(3m-k+1)r_k\\
+ &-2(2m-k+1)(m+k)r_{k-1}.
+\end{align*}
+At $k=0$ the absent coefficient is zero. Average this equation with its reflection $k\mapsto2m-k$, using $r_{2m-k}=r_k$. With missing end coefficients set to zero, one obtains
+\begin{align}
+ K r'_k={}&-(k+1)(3m-k)r_{k+1}
+ +a\bigl(M-(k-m)^2\bigr)r_k\nonumber\\
+ &-(2m-k+1)(m+k)r_{k-1}.\label{eq:tridiag}
+\end{align}
+For clarity, put $q=z^{-m}R$ and $\theta=z\partial_z$. In centered coordinates $j=k-m$, the coefficients sent from $z^j$ to $z^{j\pm1}$ are $j^2\pm(m+1)j-M$. Thus \eqref{eq:tridiag} is
+\[
+ K q_a=(x-a)(\theta^2-M)q+(m+1)(z-z^{-1})\theta q.
+\]
+In \eqref{eq:trace}, $\theta q=(z-z^{-1})Q_x$ and $\theta^2 q=(x^2-4)Q_{xx}+xQ_x$. Substitution gives \eqref{eq:pde} for all $a$, including both zeros of $K$ as a polynomial identity.
+
+\begin{proposition}\label{prop:flow}
+Fix $a_0>2$. If all roots of $Q_{m,a_0}$ belong to $[-2,2]$, then all roots of $Q_{m,a}$ belong to $[-2,2]$ for every $2\le a\le a_0$.
+\end{proposition}
+The direction of the parameter is essential. We evolve with $t=a_0-a$ and first stop at any chosen $a_1>2$. On this compact parameter interval the time-dependent coefficients are bounded. Put
+\[
+ A=(x-a)(x^2-4),\qquad B=(m+2)x^2-ax-4(m+1).
+\]
+The equation for an arbitrary initial polynomial is
+\begin{equation}
+ p_t=-\{A p_{xx}+B p_x+M(a-x)p\}/K.\label{eq:reverse}
+\end{equation}
+Applied to $x^k$, the numerator has coefficient $(k-m)(k+2m+1)$ at $x^{k+1}$. It thus preserves the space of polynomials of degree at most $m$. On this space the evolution is a linear isomorphism at each time by existence and uniqueness for the forward and backward equations.
+
+\newpage
+\section{Root collisions, boundary contact and limits}
+\begin{proof}[Proof of Proposition~\ref{prop:flow}]
+Start \eqref{eq:reverse} at a monic polynomial with $m$ distinct roots in $(-2,2)$. As long as its degree and these conditions persist, label the roots $x_1<\cdots<x_m$. Set $\sigma=A/K$, $\beta=B/K$, and $S_i=\sum_{j\ne i}(x_i-x_j)^{-1}$. At a simple root, $p_{xx}/p_x=2S_i$. Differentiating $p(t,x_i(t))=0$ gives
+\[
+ \dot x_i=2\sigma(x_i)S_i+\beta(x_i).
+\]
+In this time direction $\sigma(x)>0$ in $(-2,2)$. For the squared product of gaps $\Delta=\prod_{i<j}(x_i-x_j)^2$,
+\begin{align*}
+ \frac{d}{dt}\log\Delta
+ &=2\sum_i S_i\dot x_i\\
+ &=4\sum_i\sigma(x_i)S_i^2+
+ 2\sum_{i<j}\frac{\beta(x_i)-\beta(x_j)}{x_i-x_j}
+ \ \ge\ -m(m-1)L ,
+\end{align*}
+where $L=\max |\partial_x\beta|$ on $[a_1,a_0]\times[-2,2]$. Hence $\Delta(t)\ge\Delta(0)e^{-m(m-1)Lt}$. Every gap is at most $4$, so each gap stays bounded away from zero. This includes possible collisions at the boundary. For $m=1$ there are no gaps.
+
+There can be no degree loss at a first exit time. All coefficients remain finite under the linear evolution. While the roots are bounded, every coefficient is bounded in absolute value by a constant depending only on $m$ times the absolute leading coefficient, by the elementary symmetric formulas. A vanishing limiting leading coefficient would therefore give the zero polynomial, contrary to invertibility. Thus the roots extend to the first putative contact as simple, differentiable roots. At $\pm2$ we have $\sigma=0$ and
+\[
+ \beta(-2)=\frac{4+2a}{K}>0,\qquad
+ \beta(2)=\frac{4-2a}{K}<0.
+\]
+The separated roots have bounded $S_i$, so these are the velocities at contact. Arrival at the left boundary from the interior requires a nonpositive left derivative, and arrival at the right boundary requires a nonnegative one. Both are excluded. This proves persistence up to $a_1$.
+
+For a monic initial $Q_{m,a_0}$ with repeated or boundary roots, approximate its multiset by distinct roots in $(-2,2)$. The corresponding evolved polynomials converge coefficientwise by continuous dependence. Their limit is $Q_{m,a}$ by uniqueness and is monic by construction. After division by their leading coefficients, which tend to $1$, the approximations are monic with roots in the compact set $[-2,2]$. This class is closed by compactness of the ordered $m$-tuples and continuity of the coefficients. Hence the limiting roots also lie there. Finally, take $a\downarrow2$ in the monic family $Q_{m,a}$ using the same closure argument. This step uses no division by $K(2)$.
+\end{proof}
+
+\newpage
+\section{The endpoint in every degree}
+Let $a_*=3/\sqrt2$, $U(v)=1+a_*v+v^2$, and $\eta=e^{\pi\ii/4}$. We give the Type I argument of \cite{typei} for $U^m$ directly, with unrestricted integer $m\ge1$. A beta integral evaluated term by term yields
+\begin{equation}
+ R_{m,a_*}(z)=\frac{(4m+1)!}{(3m)!\,m!}\,
+ z^{3m+1}\int_0^\infty\frac{v^m U(v)^m}{(v+z)^{4m+2}}\dd v
+ \qquad(z>0).\label{eq:beta}
+\end{equation}
+Indeed the term $v^{m+k}$ integrates to $z^{k-3m-1}(m+k)!(3m-k)!/(4m+1)!$. Direct expansion gives
+\[
+ (1+\eta v)^4-(1+\bar\eta v)^4=4\ii\sqrt2\,vU(v).
+\]
+Change variables by $u=(1+\eta v)/(1+\bar\eta v)$ and $y=(\eta-z)/(1-\eta z)$. The $u$ endpoints are $1$ and $\ii$. With $w=\eta-\bar\eta u$,
+\[
+ v=(u-1)/w,\quad \dd v=(\eta-\bar\eta)\dd u/w^2,\quad
+ v+z=-\frac{(1-\eta z)(1-\bar\eta yu)}{w}.
+\]
+Also $1+\bar\eta v=(\eta-\bar\eta)/w$. All powers of $w$ cancel in \eqref{eq:beta}. Put $D(y)=(1-\eta y)(1-\bar\eta y)=1-\sqrt2\,y+y^2$ and
+\[
+ S(y)=\int_1^{\ii}\frac{(1-u^4)^m}{(1-\bar\eta yu)^{4m+2}}\dd u .
+\]
+Since $z=(\eta-y)/(1-\eta y)$ and $1-\eta z=(1-\eta^2)/(1-\eta y)$, the resulting identity is
+\begin{equation}
+ (1-\eta y)^{2m}R_{m,a_*}\!\left(\frac{\eta-y}{1-\eta y}\right)
+ = c_m D(y)^{3m+1} S(y),\qquad c_m\ne0 .\label{eq:cayley}
+\end{equation}
+For $y\ne0$ the integrand has only one possible finite pole in $u$. Its residue vanishes since the numerator degree $4m$ is less than $4m+1$. It has a rational primitive obtained by termwise integration around that pole. The definite integral is rational in $y$, and \eqref{eq:cayley} continues as a rational identity from the image of $z>0$. At $y=0$ the integrand is polynomial.
+
+For $|y|<1$ use radial paths from $1$ to $0$ and from $0$ to $\ii$ and expand the denominator. The coefficient at $y^j$ is, up to one nonzero factor independent of $j$,
+\[
+ \sin((j+1)\pi/4)\binom{4m+1+j}{j}
+ \int_0^1 r^j(1-r^4)^m\dd r .
+\]
+Here $(\ii^{j+1}-1)\bar\eta^j=2\ii\eta\sin((j+1)\pi/4)$. The integral is $m!/[4((j+1)/4)_{m+1}]$ with $(b)_s=b(b+1)\cdots(b+s-1)$. Its denominator removes exactly $j+1,j+5,\ldots,j+4m+1$ from the binomial numerator. Thus, with $E=y\partial_y$ and $J=\{1,\ldots,4m+1\}\setminus\{1,5,\ldots,4m+1\}$,
+\begin{equation}
+ S(y)=c'_m\prod_{h\in J}(E+h)\frac1{D(y)},\qquad c'_m\ne0 .\label{eq:euler}
+\end{equation}
+This follows from $[y^j]D^{-1}=\sin((j+1)\pi/4)/\sin(\pi/4)$ and equality of the power series at zero.
+
+\newpage
+\section{Real zeros of the endpoint numerator}
+\begin{lemma}\label{lem:euler}
+Let $s\ge1$ be an integer and $p$ a nonzero real polynomial with only real zeros. Suppose $d=2s-\deg p>0$ and $0<h\le d$. The numerator of $(E+h)(p/D^s)$ over $D^{s+1}$ has only real zeros and shares no zero with $D$.
+\end{lemma}
+\begin{proof}
+The numerator is $N_h=(yp'+hp)D-sypD'$. At a zero $\xi$ of $D$ its value is $-s\xi p(\xi)D'(\xi)\ne0$, since the zeros of $D$ are nonreal, simple and nonzero. When $0<h<d$, the function $g(y)=|y|^h p(y)/D(y)^s$ tends to zero at $0$ and at infinity on each open half-line. Its derivative there is $|y|^h (E+h)(p/D^s)/y$.
+
+On a half-line with $k$ distinct zeros of $p$ of total multiplicity $n$, differentiation retains $n-k$ zeros at these points. Each of the $k+1$ intervening or exterior intervals yields one additional zero of $g'$: $g$ has constant nonzero sign inside and tends to zero at both ends, so $|g|$ attains an interior maximum. This argument includes the case $k=0$. A zero of $p$ at the origin of order $r$ is retained with that order, since the lowest coefficient is multiplied by $r+h$. Together these account for $\deg p+2$ real zeros. The coefficient at this degree in $N_h$ is $(h-d)\lc(p)\ne0$, so the count is exhaustive.
+
+As $h\uparrow d$, $N_h$ converges coefficientwise to a nonzero polynomial, by the pole evaluation above. A disk around a nonreal limiting zero, disjoint from the real line and with zero-free boundary, would contain zeros of the approximants by Rouch\'e's theorem. Thus the equality case allows a degree drop and still preserves real-rootedness.
+\end{proof}
+
+Apply the factors in \eqref{eq:euler} in increasing order. At infinity,
+\[
+ D(y)^{-1}=\sum_{j\ge1}
+ \frac{\sin((j-1)\pi/4)}{\sin(\pi/4)}\,y^{-j}.
+\]
+Before the factor $E+h$, every coefficient with $j<h$ has vanished. Those with $j\equiv1\pmod4$ were zero initially. Every other $j<h$ was removed by $E+j$, because $E$ acts on $y^{-j}$ by $-j$. Thus the current order of decay is at least $h$. The lemma applies inductively from $p=1$, $s=1$. Exactly $3m$ factors are used and both poles survive at each step. Consequently $D^{3m+1}S$ is a nonzero constant times a real polynomial with all zeros real.
+
+By \eqref{eq:cayley}, finite real zeros map to the unit circle under $z=(\eta-y)/(1-\eta y)$, since $|\eta-y|=|1-\eta y|$ for real $y$. The only point of the $z$-sphere with preimage $y=\infty$ is $z=\bar\eta$, also on the circle. The pole $y=\bar\eta$ maps to infinity and cannot correspond to a finite zero. This proves the endpoint for both parities of $m$.
+
+\newpage
+\section{The central interval and completion}
+For integers $p,N\ge0$ define the coefficient transform
+\[
+ \D_{p,N}\!\left(\sum_{j=0}^N f_jz^j\right)
+ =\sum_{j=0}^N(p+j)!(p+N-j)!f_jz^j.
+\]
+We verify its circle-preservation property, including multiple roots. Suppose a degree-$N$ input is built by adjoining unit-circle factors $1+cz$, $|c|=1$, one at a time. If $H=\D_{p,N}f$, then coefficient comparison gives
+\[
+ \D_{p,N+1}((1+cz)f)
+ =(p+N+1-\theta)H+cz(p+1+\theta)H,qquad \theta=z\partial_z.
+\]
+Inductively assume all $N$ roots of $H$ lie on the circle. On putting $z=e^{2\ii t}$ we can write $H(z)=\kappa e^{\ii Nt}h(t)$ with real $h$ and constant $\kappa\ne0$: each linear factor is a constant phase times $e^{\ii t}$ times a real sine. Write $c=e^{-2\ii\gamma}$, and put $L=2p+N+2$. After division by a nonzero factor, the expression above becomes
+\[
+ L\cos(t-\gamma)h(t)+\sin(t-\gamma)h'(t)
+ =\sin^{1-L}(t-\gamma)\frac{d}{dt}\bigl[\sin^L(t-\gamma)h(t)\bigr]
+\]
+in $(\gamma,\gamma+\pi)$. If $h$ has total interior multiplicity $n$ at $k$ distinct zeros, the differentiated product retains $n-k$ of these zeros. The product vanishes at both endpoints, so Rolle's theorem gives at least $k+1$ additional interior zeros. The endpoints represent one point of the circle. If $h$ has a zero there of order $v$, the left expression has order $v$ at $t=\gamma$ with first coefficient multiplied by $L+v$. Thus $n+1+v=N+1$ circle zeros are accounted for, including multiplicities. The leading coefficient stays nonzero. Induction from a constant proves the transform preserves the circle for every degree.
+
+For $|a|\le2$ the factors of $1+az+z^2$ have unit-circle roots. Use the transform with $p=m$, $N=2m$ on $(1+az+z^2)^m$ and divide by $(3m)!\,m!$. The answer is $R_{m,a}$, including $a=0$ and $a=\pm2$.
+
+The endpoint and Proposition~\ref{prop:flow} give $2<a\le3/\sqrt2$. Finally $R_{m,-a}(z)=R_{m,a}(-z)$ by the defining coefficients. This gives the negative normalized parameters and completes Theorem~\ref{thm:ono} by \eqref{eq:scale}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{ono} K. Ono, \emph{Zeros of extended zeta polynomials for coding theory}, Journal of Math-for-Industry \textbf{4} (2012), 35--39. \href{https://hdl.handle.net/2324/21933}{Kyushu University Institutional Repository}.
+\bibitem{typei} Long Mathematics, \emph{Duursma's Riemann hypothesis for extremal weight enumerators}, Type I argument, Section 4. \href{https://github.com/long-mathematics/duursma-extremal-enumerators/tree/cd904d9e8abfe0b88ea39ca3813cdad2133efc7e}{Project manuscript and source}.
+\end{thebibliography}
+\end{document}
