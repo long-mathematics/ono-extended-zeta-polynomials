@@ -3,10 +3,10 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
-\hypersetup{pdftitle={The Riemann hypothesis analogue for Ono's extended zeta polynomials},pdfauthor={Long Mathematics}}
+\hypersetup{pdftitle={The Riemann hypothesis analogue for Ono's extended zeta polynomials},pdfauthor={Christopher D. Long}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
-\lhead{Ono's extended zeta polynomials}\rhead{Long Mathematics}
+\lhead{Ono's extended zeta polynomials}\rhead{Christopher D. Long}
 \cfoot{\thepage}\setlength{\headheight}{14pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -18,7 +18,7 @@
 \newcommand{\ii}{\mathrm i}
 \newcommand{\dd}{\,\mathrm d}
 \title{The Riemann hypothesis analogue\\for Ono's extended zeta polynomials}
-\author{Long Mathematics}
+\author{Christopher D. Long\thanks{ORCID \href{https://orcid.org/0009-0002-7614-381X}{0009-0002-7614-381X}.}}
 \date{5 December 2026}
 \begin{document}
 \maketitle
@@ -27,6 +27,8 @@ We prove the Riemann hypothesis analogue that Katsuhiko Ono conjectured for exte
 \end{abstract}
 
 \section{The statement and its normalization}
+Duursma introduced zeta functions for linear codes \cite[Section~9]{duursma99} and formulated a Riemann hypothesis analogue for self-dual codes \cite{duursma01}. In the variable $T$, the predicted zeros lie on the circle of radius $q^{-1/2}$, where $q$ is the size of the alphabet. Katsuhiko Ono replaced $q$ by a real parameter in a family motivated by formulas for Type I and Type III zeta polynomials \cite{ono}. His doctoral thesis also concerns this family \cite{thesis}. In Theorem~1.1 of \cite{ono}, he proved the case $\alpha=9/4$ by expressing the normalized polynomial in terms of a Gegenbauer polynomial. Our parameter evolution connects his normalized value $a=2$ to the Type I endpoint $a=3/\sqrt2$.
+
 For $0\le k\le 2m$, set
 \[
  w_k=\frac{(3m-k)!(m+k)!}{(3m)!\,m!},
@@ -48,7 +50,6 @@ The case $m=0$ is constant. For $m\ge1$, symmetry of the weights and coefficient
 \end{equation}
 Indeed $z^j+z^{-j}$ is a monic polynomial of degree $j$ in $x=z+z^{-1}$ for $j\ge1$. Each root $x$ of $Q$ gives the factor $z^2-xz+1$ of $R$. Its two roots belong to the unit circle exactly when $x\in[-2,2]$, including the repeated roots at $x=\pm2$.
 
-\newpage
 \section{The differential equation in the parameter}
 Write $M=m(2m+1)$, $K=(2m+1)(a^2-4)$, and let subscripts on $Q$ denote derivatives. The equation we use is
 \begin{align}
@@ -89,7 +90,6 @@ The equation for an arbitrary initial polynomial is
 \end{equation}
 Applied to $x^k$, the numerator has coefficient $(k-m)(k+2m+1)$ at $x^{k+1}$. It thus preserves the space of polynomials of degree at most $m$. On this space the evolution is a linear isomorphism at each time by existence and uniqueness for the forward and backward equations.
 
-\newpage
 \section{Root collisions, boundary contact and limits}
 \begin{proof}[Proof of Proposition~\ref{prop:flow}]
 Start \eqref{eq:reverse} at a monic polynomial with $m$ distinct roots in $(-2,2)$. As long as its degree and these conditions persist, label the roots $x_1<\cdots<x_m$. Set $\sigma=A/K$, $\beta=B/K$, and $S_i=\sum_{j\ne i}(x_i-x_j)^{-1}$. At a simple root, $p_{xx}/p_x=2S_i$. Differentiating $p(t,x_i(t))=0$ gives
@@ -116,9 +116,8 @@ The separated roots have bounded $S_i$, so these are the velocities at contact. 
 For a monic initial $Q_{m,a_0}$ with repeated or boundary roots, approximate its multiset by distinct roots in $(-2,2)$. The corresponding evolved polynomials converge coefficientwise by continuous dependence. Their limit is $Q_{m,a}$ by uniqueness and is monic by construction. After division by their leading coefficients, which tend to $1$, the approximations are monic with roots in the compact set $[-2,2]$. This class is closed by compactness of the ordered $m$-tuples and continuity of the coefficients. Hence the limiting roots also lie there. Finally, take $a\downarrow2$ in the monic family $Q_{m,a}$ using the same closure argument. This step uses no division by $K(2)$.
 \end{proof}
 
-\newpage
 \section{The endpoint in every degree}
-Let $a_*=3/\sqrt2$, $U(v)=1+a_*v+v^2$, and $\eta=e^{\pi\ii/4}$. We give the Type I argument of \cite{typei} for $U^m$ directly, with unrestricted integer $m\ge1$. A beta integral evaluated term by term yields
+Let $a_*=3/\sqrt2$, $U(v)=1+a_*v+v^2$, and $\eta=e^{\pi\ii/4}$. We adapt the Type I square-integral and Euler-operator argument of \cite[Sections~4.1--4.3]{typei}. In the coding application $m=2k-1$. The calculation below applies directly to $U^m$ for every integer $m\ge1$. A beta integral evaluated term by term yields
 \begin{equation}
  R_{m,a_*}(z)=\frac{(4m+1)!}{(3m)!\,m!}\,
  z^{3m+1}\int_0^\infty\frac{v^m U(v)^m}{(v+z)^{4m+2}}\dd v
@@ -155,7 +154,6 @@ Here $(\ii^{j+1}-1)\bar\eta^j=2\ii\eta\sin((j+1)\pi/4)$. The integral is $m!/[4(
 \end{equation}
 This follows from $[y^j]D^{-1}=\sin((j+1)\pi/4)/\sin(\pi/4)$ and equality of the power series at zero.
 
-\newpage
 \section{Real zeros of the endpoint numerator}
 \begin{lemma}\label{lem:euler}
 Let $s\ge1$ be an integer and $p$ a nonzero real polynomial with only real zeros. Suppose $d=2s-\deg p>0$ and $0<h\le d$. The numerator of $(E+h)(p/D^s)$ over $D^{s+1}$ has only real zeros and shares no zero with $D$.
@@ -177,14 +175,13 @@ Before the factor $E+h$, every coefficient with $j<h$ has vanished. Those with $
 
 By \eqref{eq:cayley}, finite real zeros map to the unit circle under $z=(\eta-y)/(1-\eta y)$, since $|\eta-y|=|1-\eta y|$ for real $y$. The only point of the $z$-sphere with preimage $y=\infty$ is $z=\bar\eta$, also on the circle. The pole $y=\bar\eta$ maps to infinity and cannot correspond to a finite zero. This proves the endpoint for both parities of $m$.
 
-\newpage
 \section{The central interval and completion}
 For integers $p,N\ge0$ define the coefficient transform
 \[
  \D_{p,N}\!\left(\sum_{j=0}^N f_jz^j\right)
  =\sum_{j=0}^N(p+j)!(p+N-j)!f_jz^j.
 \]
-We verify its circle-preservation property, including multiple roots. Suppose a degree-$N$ input is built by adjoining unit-circle factors $1+cz$, $|c|=1$, one at a time. If $H=\D_{p,N}f$, then coefficient comparison gives
+The circle-preservation statement follows from the linear-factor argument of \cite[Section~2, Lemma~3]{typei}. That section also identifies the binomial symbol giving the result via Grace--Szeg\H{o} convolution \cite{lamprecht}. We include the direct multiplicity count here. Suppose a degree-$N$ input is built by adjoining unit-circle factors $1+cz$, $|c|=1$, one at a time. If $H=\D_{p,N}f$, then coefficient comparison gives
 \[
  \D_{p,N+1}((1+cz)f)
  =(p+N+1-\theta)H+cz(p+1+\theta)H,qquad \theta=z\partial_z.
@@ -200,8 +197,15 @@ For $|a|\le2$ the factors of $1+az+z^2$ have unit-circle roots. Use the transfor
 
 The endpoint and Proposition~\ref{prop:flow} give $2<a\le3/\sqrt2$. Finally $R_{m,-a}(z)=R_{m,a}(-z)$ by the defining coefficients. This gives the negative normalized parameters and completes Theorem~\ref{thm:ono} by \eqref{eq:scale}.\hfill$\square$
 
+\paragraph{Verification and provenance.}
+An independent elimination check covers the entire half-line $\alpha\ge2$ for each $1\le m\le12$. For the monic trace polynomial defined by $P_\alpha^{(m)}(T)=T^m q(T^{-1}+\alpha T)$, the verifier computes the discriminant of $q$ and its resultant with $x^2-4\alpha$. After substituting $\alpha=2+t$ and normalizing to be monic, both polynomials have strictly positive coefficients in these degrees. Thus no roots collide or cross the moving endpoints after the initial exact count at $\alpha=2$. The \href{https://github.com/long-mathematics/ono-extended-zeta-polynomials}{research repository} contains the program and the audit. Under the contributor's direction, OpenAI ChatGPT developed the proof and OpenAI Codex audited it, prepared the manuscript and wrote the verification software. The contributor reports that no part of the contribution has been checked and understood by a human.
+
 \begin{thebibliography}{9}
-\bibitem{ono} K. Ono, \emph{Zeros of extended zeta polynomials for coding theory}, Journal of Math-for-Industry \textbf{4} (2012), 35--39. \href{https://hdl.handle.net/2324/21933}{Kyushu University Institutional Repository}.
-\bibitem{typei} Long Mathematics, \emph{Duursma's Riemann hypothesis for extremal weight enumerators}, Type I argument, Section 4. \href{https://github.com/long-mathematics/duursma-extremal-enumerators/tree/cd904d9e8abfe0b88ea39ca3813cdad2133efc7e}{Project manuscript and source}.
+\bibitem{duursma99} I.~M. Duursma, \href{https://doi.org/10.1090/S0002-9947-99-02179-0}{Weight distributions of geometric Goppa codes}, Trans. Amer. Math. Soc. \textbf{351} (1999), no.~9, 3609--3639.
+\bibitem{duursma01} I. Duursma, \href{https://doi.org/10.1090/dimacs/056/09}{A Riemann hypothesis analogue for self-dual codes}, in \emph{Codes and Association Schemes}, A. Barg and S. Litsyn (eds.), DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{56}, Amer. Math. Soc., 2001, 115--124.
+\bibitem{lamprecht} M. Lamprecht, \href{https://doi.org/10.1007/s40315-015-0151-x}{Suffridge's convolution theorem for polynomials with zeros in the unit disk}, Comput. Methods Funct. Theory \textbf{16} (2016), 433--455. See \href{https://arxiv.org/abs/1405.3682}{arXiv:1405.3682}, Corollary~4.
+\bibitem{typei} C.~D. Long, \emph{Duursma's Riemann hypothesis for extremal weight enumerators in the four classical Gleason rings}, \href{https://hexagonmath.org/abs/2612.00495v1}{Hexagon 2612.00495v1} (2026).
+\bibitem{ono} K. Ono, \href{https://hdl.handle.net/2324/21933}{Zeros of extended zeta polynomials for coding theory}, Journal of Math-for-Industry \textbf{4} (2012), part A, 35--39.
+\bibitem{thesis} K. Ono, \href{https://ndlsearch.ndl.go.jp/en/books/R100000002-I023801372}{A study on zeros of extended zeta polynomials for coding theory}, doctoral dissertation, Kyushu University, 27 March 2012, dissertation no.~10642.
 \end{thebibliography}
 \end{document}

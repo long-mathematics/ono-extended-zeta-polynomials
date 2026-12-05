@@ -4,7 +4,7 @@ We prove the Riemann hypothesis analogue that Katsuhiko Ono conjectured for exte
 
 **Theorem.** For every integer $m\ge0$ and every real $\alpha\ge2$, each zero of $P_\alpha^{(m)}(T)$ has modulus $1/\sqrt\alpha$. Writing $T=\alpha^{-s}$, this places every zero on the critical line $\operatorname{Re}(s)=1/2$. In the normalized family $R_{m,a}$, every zero lies on the unit circle for every real $|a|\le3/\sqrt2$. This includes $a=0$, the limiting normalized parameter.
 
-[Read the proof (PDF)](paper/ono.pdf) · [LaTeX source](paper/ono.tex) · [Independent derivations and audit findings](AUDIT.md) · [Exact verifier](verification/verify.py)
+[Hexagon 2612.00532](https://hexagonmath.org/abs/2612.00532) · [Read the proof (PDF)](paper/ono.pdf) · [LaTeX source](paper/ono.tex) · [Independent derivations and audit findings](AUDIT.md) · [Exact verifier](verification/verify.py)
 
 Ono gives the normalized conjecture in Section 3.1. His introductory Conjecture 1.1 also admits negative $\alpha$ in its printed hypothesis. At $\alpha=-2$, the two zeros of $1+2T-2T^2$ have different moduli. The theorem above resolves the normalized conjecture and its positive-parameter formulation. [Ono’s 2012 paper, pp. 35 and 37](https://hdl.handle.net/2324/21933)
 
